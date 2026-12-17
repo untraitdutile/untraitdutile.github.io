@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un Trait d'Utile — Version bêta V9</title>
+<style>
+:root{--blue:#215b49;--mint:#a65a16;--bg:#fffaf0;--ink:#21463c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+header{background:#e6efdf;padding:24px max(5%,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,60px);line-height:1.1;margin:0}h2{font-size:1.8rem;margin:0 0 16px}h3{margin:0 0 8px}
+nav{display:flex;gap:12px;flex-wrap:wrap}a{color:var(--blue)}nav a{font-weight:700;text-decoration:none}
+main{max-width:1050px;margin:auto;padding:25px 5% 90px}.hero{padding:45px 0}.hero p{font-size:1.25rem}
+section{padding:35px 0;border-top:1px solid #d9dfd3}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border:1px solid #e4e4d9;border-radius:16px;padding:20px;box-shadow:0 3px 14px #203c3110}
+button,.btn{border:0;background:var(--blue);color:white;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#e6efdf;color:var(--ink)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #b36c25}
+.notice{background:#fff0d4;border-left:4px solid #b36c25;padding:14px;border-radius:8px}
+small{color:#53635d}textarea{width:100%;min-height:125px;padding:12px;border:1px solid #9caaa2;border-radius:10px;font:inherit}
+#bot{position:fixed;bottom:16px;right:16px;z-index:5;width:min(370px,calc(100vw - 32px));box-shadow:0 6px 35px #173e3050;border-radius:16px;overflow:hidden;background:white}
+#bothead{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:white;padding:10px 13px}
+#bothead button{background:transparent;border:1px solid #ffffff80;padding:4px 9px}
+#botbody{padding:15px;max-height:320px;overflow:auto}#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#choices button{font-size:.9rem;padding:8px 10px}.hidden{display:none!important}
+footer{text-align:center;padding:28px;background:#e6efdf}
+</style>
+</head>
+<body>
+<header><div><strong>✳ Un Trait d'Utile</strong><div>Les petits soucis numériques, on s'en occupe</div></div>
+<nav><a href="#services">Services</a><a href="#tarifs">Tarifs</a><a href="#conditions">CGU</a><a href="#avis">Avis bêta</a></nav></header>
+<main>
+<div class="hero"><p>VERSION BÊTA · V9</p><h1>Un petit coup de main numérique, simplement.</h1>
+<p>Documents, démarches et petites difficultés informatiques : découvrez comment nous pouvons vous aider.</p>
+<button onclick="openBot()">Découvrir les services avec notre assistant</button></div>
+<section id="services"><h2>Nos services</h2><div class="grid">
+<div class="card"><h3>📄 PDF et documents</h3><p>Compression, conversion et mise en forme simple.</p></div>
+<div class="card"><h3>✍️ Correction de textes</h3><p>Orthographe, présentation et reformulation.</p></div>
+<div class="card"><h3>📋 CV et lettres</h3><p>Aide à la rédaction et à la présentation.</p></div>
+<div class="card"><h3>🧭 Formulaires et démarches</h3><p>Explications et accompagnement pour les étapes courantes.</p></div>
+<div class="card"><h3>⚙️ Comptes et réglages</h3><p>Guides simples pour résoudre de petits soucis numériques.</p></div>
+<div class="card"><h3>🖼️ Petits montages</h3><p>Retouches et assemblages simples, selon faisabilité.</p></div>
+</div></section>
+<section id="tarifs"><h2>Tarifs réduits — présentation de test</h2>
+<p class="notice"><strong>Tarifs provisoires :</strong> cette version sert à recueillir vos impressions. Aucun prix définitif ni paiement n'est proposé ici.</p>
+<div class="grid"><div class="card"><h3>Petite intervention</h3><p>Prix réduit à définir après les tests.</p></div>
+<div class="card"><h3>Demande plus complète</h3><p>Prix communiqué après examen et validation manuelle.</p></div></div>
+<p>Chaque demande sera étudiée avant toute acceptation. Aucun traitement ni facturation automatique.</p></section>
+<section id="conditions"><h2>Conditions d'utilisation — brouillon bêta</h2>
+<p class="notice">Ce texte est un <strong>brouillon de test</strong> et ne remplace pas des CGU et mentions légales validées pour l'ouverture commerciale.</p>
+<details><summary><strong>Lire les conditions provisoires</strong></summary>
+<p>Le site présente des services d'assistance numérique en phase de test. Les descriptions, prix et disponibilités peuvent évoluer. Les demandes éventuelles nécessitent une validation humaine avant toute prestation. Aucun paiement n'est collecté sur cette page. Ne transmettez pas de mots de passe, coordonnées bancaires, documents sensibles ou données personnelles dans les commentaires de test. Les modalités définitives, les informations légales et la politique de confidentialité devront être publiées avant une utilisation commerciale.</p>
+</details></section>
+<section id="avis"><h2>Votre avis de bêta-testeur</h2><p>Essayez le site et dites-nous ce qui vous plaît ou vous gêne. Ce formulaire prépare un message dans votre application de messagerie : il ne transmet rien automatiquement.</p>
+<label for="feedback">Votre retour</label><textarea id="feedback" placeholder="Le bot est-il clair ? Les services et tarifs sont-ils compréhensibles ?"></textarea>
+<p><button onclick="sendFeedback()">Préparer mon avis par e-mail</button></p><small id="feedbackstatus" aria-live="polite"></small>
+</section>
+</main>
+<footer>Un Trait d'Utile · Site bêta V9 · Aucun paiement en ligne</footer>
+<div id="bot"><div id="bothead"><strong>💬 Assistant d'Utile (gratuit)</strong><button onclick="toggleBot()" aria-label="Réduire le bot">−</button></div>
+<div id="botbody"><div id="reply" aria-live="polite">Bonjour ! Je peux vous présenter nos services. Que recherchez-vous ?</div><div id="choices"></div></div></div>
+<script>
+const steps={
+start:{text:"Bonjour ! Je peux vous présenter nos services. Que recherchez-vous ?",options:[["Documents et PDF","pdf"],["CV et textes","textes"],["Aide numérique","aide"],["Tarifs réduits","prix"],["Conditions et avis","test"]]},
+pdf:{text:"Nous proposons la compression, la conversion et la mise en forme de documents. Toute demande est examinée avant acceptation.",options:[["Voir les services","services"],["Retour","start"]]},
+textes:{text:"Nous pouvons aider à corriger des textes et préparer des CV ou lettres. Le travail est validé manuellement.",options:[["Voir les services","services"],["Retour","start"]]},
+aide:{text:"Nous aidons à comprendre des formulaires et à résoudre de petits problèmes de comptes ou réglages. Ne partagez jamais vos mots de passe.",options:[["Voir les services","services"],["Retour","start"]]},
+prix:{text:"Les tarifs réduits sont encore provisoires pour les tests. Aucun paiement n'est demandé ici.",options:[["Voir les tarifs","tarifs"],["Retour","start"]]},
+test:{text:"Vous pouvez lire les CGU provisoires et nous donner votre avis sur la V9.",options:[["Lire les CGU","conditions"],["Donner mon avis","avis"],["Retour","start"]]}
+};
+function showStep(key){let s=steps[key]||steps.start;document.getElementById("reply").textContent=s.text;let box=document.getElementById("choices");box.replaceChildren();s.options.forEach(([label,to])=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>{if(steps[to])showStep(to);else{document.getElementById(to).scrollIntoView({behavior:"smooth"});showStep("start")}};box.appendChild(b)})}
+function toggleBot(){document.getElementById("botbody").classList.toggle("hidden")}
+function openBot(){document.getElementById("botbody").classList.remove("hidden");showStep("start")}
+function sendFeedback(){let msg=document.getElementById("feedback").value.trim();let status=document.getElementById("feedbackstatus");if(!msg){status.textContent="Écrivez d'abord votre avis.";return}status.textContent="Votre messagerie va s'ouvrir. Choisissez vous-même le destinataire et envoyez le message.";location.href="mailto:?subject="+encodeURIComponent("Avis bêta — Un Trait d'Utile V9")+"&body="+encodeURIComponent(msg)}
+showStep("start");
+</script>
+</body></html>
